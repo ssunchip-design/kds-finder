@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>속도 측정 - 구조기준 찾기</title>
+<style>body{margin:0;background:#eef2f4;color:#17212b;font:16px/1.7 Pretendard,"Malgun Gothic",sans-serif;word-break:keep-all}main{max-width:680px;margin:auto;padding:36px 24px}h1{font-size:22px;margin:0 0 6px}p{margin:0 0 16px}table{width:100%;border-collapse:collapse;background:#fff;border:1px solid #d5dce2}td{padding:9px 16px;border-top:1px solid #d5dce2}td+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}#v{font-weight:700;margin:18px 0}button{font:inherit;font-weight:700;border:0;border-radius:6px;background:#0b6e7f;color:#fff;padding:9px 24px;cursor:pointer}</style></head>
+<body><main><h1>속도 측정</h1><p>이 브라우저에서 단계별로 걸린 시간입니다. 결과는 어디에도 전송되지 않습니다.</p><table id="t"></table><p id="v" role="status">재는 중입니다.</p><button id="c" type="button" hidden>결과 복사</button></main>
+<script>
+const R=[],t=document.getElementById('t'),sec=x=>(x/1000).toFixed(2)+'초';
+function add(k,ms){R.push([k,ms]);const r=t.insertRow();r.insertCell().textContent=k;r.insertCell().textContent=typeof ms==='number'?sec(ms):ms}
+async function get(u,o){const a=performance.now(),r=await fetch(u,o),b=performance.now(),x=await r.text();return[b-a,performance.now()-b,x]}
+addEventListener('load',()=>setTimeout(async()=>{try{
+const n=performance.getEntriesByType('navigation')[0];add('깃허브 서버에 연결',n.connectEnd-n.startTime);add('이 페이지 받기',n.responseEnd-n.connectEnd);
+const z='x='+Date.now(),h=await get('index.html?'+z,{cache:'no-store'});add('검색기 첫 화면 받기',h[0]+h[1]);
+const d=await get('data/units.js?'+z,{cache:'no-store'});add('검색 자료 응답 대기',d[0]);add('검색 자료 내려받기 (약 1MB)',d[1]);
+let a=performance.now();JSON.parse(d[2].slice(d[2].indexOf('{'),d[2].lastIndexOf('}')+1));const p=performance.now()-a;add('PC에서 자료 처리',p);
+const g=await get('data/142022-0.js?'+z,{cache:'no-store'});add('수식 그림 한 묶음 받기',g[0]+g[1]);
+let s='지원 안 함';if('serviceWorker'in navigator){try{const w=await Promise.race([navigator.serviceWorker.register('sw.js'),new Promise(r=>setTimeout(r,4000))]);s=w?'사용 가능':'응답 없음'}catch(e){s='사용 불가'}}add('PC 저장 기능',s);
+const c=n.connectEnd-n.startTime,L=[['서버 연결',c],['첫 화면 받기',h[0]+h[1]],['검색 자료 받기',d[0]+d[1]],['PC 처리',p]].sort((x,y)=>y[1]-x[1])[0];
+document.getElementById('v').textContent='가장 오래 걸린 단계: '+L[0]+' '+sec(L[1])}catch(e){document.getElementById('v').textContent='측정하지 못했습니다: '+e.message}
+const b=document.getElementById('c');b.hidden=false;b.onclick=async()=>{const x=R.map(r=>r[0]+': '+(typeof r[1]==='number'?sec(r[1]):r[1])).join('\n')+'\n'+navigator.userAgent;try{await navigator.clipboard.writeText(x);b.textContent='복사했습니다'}catch(e){b.textContent='복사하지 못했습니다'}}},200));
+</script></body></html>
