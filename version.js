@@ -1,1 +1,1 @@
-window.KDS_VERSION="2026-12-23-529197256c";
+window.KDS_VERSION="2026-12-23-02fca7e6fa";
