@@ -55,6 +55,7 @@ a.r{color:var(--ac);text-decoration:underline;text-underline-offset:3px;cursor:p
 #toc a{display:flex;gap:7px}#toc a .no{flex:none;color:inherit}#toc a span{min-width:0}
 #side fieldset details label{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:start}#side details label .no{display:block}
 .doc h3,.doc h4,.doc h5{display:flex;gap:9px}.doc h3 .no,.doc h4 .no,.doc h5 .no{flex:none;font-weight:inherit;color:inherit}.doc h3 span,.doc h4 span,.doc h5 span{min-width:0}
+.seis{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 16px 16px;margin:0 0 12px}.stab{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.stab button{font:inherit;font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:5px;background:#fff;color:inherit;cursor:pointer}.stab button:hover{border-color:var(--ac)}.stab button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:#fff}.seis a{display:block;cursor:zoom-in}.seis img{display:block;width:100%;height:auto;border:1px solid var(--line)}
 </style></head><body>
 <header><div class="hd"><h1><button id="home" type="button">구조기준 찾기</button></h1><form id="f" role="search"><input id="q" type="search" autocomplete="off" aria-label="단어, 문장 또는 코드번호" placeholder="단어나 문장, 코드번호로 검색"><button>검색</button></form></div></header>
 <main><aside id="side" aria-label="검색범위"><nav class="tabs" aria-label="화면"><a href="#q=" aria-current="page">조항 검색</a><a href="#d=">원문보기</a></nav><fieldset><legend>자료</legend><label><input type="checkbox" data-g="src" value="KDS"><span>KDS</span></label><label><input type="checkbox" data-g="src" value="KCS"><span>KCS</span></label><label><input type="checkbox" data-g="src" value="사내기준"><span>사내기준</span></label></fieldset>
@@ -66,7 +67,7 @@ a.r{color:var(--ac);text-decoration:underline;text-underline-offset:3px;cursor:p
 function wait(){o.innerHTML='<p id="ld" role="status">검색 자료를 불러오는 중입니다.</p>'}
 if(/^#d=\d/.test(h))wait();if(/^#q=./.test(h)){wait();try{$('#q').value=decodeURIComponent(h.slice(3))}catch(e){}}
 $('#f').onsubmit=function(e){e.preventDefault();var q=$('#q').value.trim();if(q){location.hash='#q='+encodeURIComponent(q);wait()}};
-var s=document.createElement('script');s.src='data/units.js?v=6ca57b80d3';s.onload=function(){boot()};s.onerror=function(){o.innerHTML='<p>검색 자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.</p>'};document.head.appendChild(s)})();
+var s=document.createElement('script');s.src='data/units.js?v=063d8904a9';s.onload=function(){boot()};s.onerror=function(){o.innerHTML='<p>검색 자료를 불러오지 못했습니다. 인터넷 연결을 확인하고 새로고침해 주세요.</p>'};document.head.appendChild(s)})();
 function boot(){
 const typed=document.querySelector('#q').value;
 // 용어 사전: [묶음 이름, 질문에 쓰는 말, 원문에서 찾을 말(정규식)]
@@ -92,6 +93,7 @@ const LEX=[
 ];
 // 연결표: 질문 조건 → 봐야 할 조항과 요점. 요점은 원문을 줄인 안내이며 판단은 원문 기준.
 const RULES=[
+{q:['중요도'],u:[['411700:2.2(1)','건물의 중요도에 따라 내진등급과 내진설계 중요도계수를 정합니다.'],['411700:2.2(3)','표 2.2-1: 중요도(특)은 특등급 1.5, 중요도(1)은 I등급 1.2, 중요도(2)와 (3)은 II등급 1.0'],['411005:3(1)','건축물 중요도의 용도·규모별 분류'],['411700:2.2(2)','용도가 섞이면 가장 높은 중요도를 적용합니다.'],['411700:5.2(1)','내진등급과 설계스펙트럼가속도로 내진설계범주를 정합니다.'],['171000:4.1.1(1)','시설물 공통: 내진특·I·II등급 분류']]},
 {q:['기계적이음','몰이음'],u:[['142052:4.5.2(4)','한 위치에서 전체 철근량의 1/2을 넘게 이으면(몰이음) 배치철근량이 소요량의 2배 미만일 때 1등급, 2배 이상일 때 1·2등급 이음을 적용합니다.'],['142052:4.5.2(5)','인접 이음의 중심간 거리가 여기 정한 값보다 짧으면 같은 위치에서 이은 것으로 봅니다.'],['142080:4.1.6(2)','특수모멘트골조·특수구조벽체: 유형별로 기계적이음을 쓸 수 있는 위치'],['411700:9.3.2(2)','건축물 내진: 기계적이음의 강도는 철근 강도보다 커야 합니다.'],['142052:4.5.1(3)','기계적이음은 설계기준항복강도의 125% 이상을 발휘해야 합니다.'],['142052:4.5.2(6)','인장연결재는 이음을 서로 엇갈리게 해야 합니다.'],['142052:4.7(5)','기둥 철근의 기계적이음 요구조건']]},
 {q:['기계적이음'],u:[['142052:4.5.1(3)','설계기준항복강도의 125% 이상을 발휘해야 합니다.'],['142052:4.5.2(4)','이음 위치와 철근량에 따른 기계적이음 등급'],['142052:4.5.2(5)','같은 위치 이음으로 보는 거리'],['142080:4.1.6(1)','특수모멘트골조·특수구조벽체의 기계적이음 유형'],['142080:4.1.6(2)','유형 1·2의 사용 위치 제한'],['142052:4.7(5)','기둥 철근의 기계적이음']]},
 {q:['겹침이음','철근지름'],u:LAP()},{q:['겹침이음','금지'],u:LAP()},
@@ -237,7 +239,7 @@ const CNT={};U.forEach(u=>{const d=DM[u.d],a=k=>CNT[k]=(CNT[k]||0)+1;a('d'+u.d);
 // ── 사내기준: 쪽 단위 자료 ──
 const CO={doc:COD.doc,u:COD.units,img:{}};DM.STD4=CO.doc;
 CO.idx=CO.u.filter(u=>u.x).map(u=>({u,L:u.p.map(p=>p[1].replace(/\s/g,'').toLowerCase()),h:[...u.S.slice(u.ls.includes(0)?0:1),...u.H,u.h[0]].map(p=>p.join('')).concat(u.sub).join('|').replace(/\s/g,'').toLowerCase()}));
-const coImg=async n=>`data/co/${n}.webp?v=6ca57b80d3`;
+const coImg=async n=>`data/co/${n}.webp?v=063d8904a9`;
 const CIO=new IntersectionObserver(L=>L.forEach(e=>{if(!e.isIntersecting)return;const t=e.target;CIO.unobserve(t);coImg(+t.dataset.p-1).then(u=>t.src=u).catch(()=>{t.alt='쪽 그림을 불러오지 못했습니다. 새로고침해 주세요.'})}),{rootMargin:'900px'});
 const coPaint=()=>out.querySelectorAll('img.pgi:not([src])').forEach(e=>CIO.observe(e));
 const pgi=u=>`<img class="pgi" data-p="${u.g}" width="${CO.doc.z[2*u.g-2]}" height="${CO.doc.z[2*u.g-1]}" alt="지침서 ${esc(coPg(u))}">`,coPg=u=>u.g>9?(u.g-9)+'쪽':'앞부분 '+u.g+'쪽';
@@ -251,7 +253,7 @@ function coFind(q,a){ // 사내기준은 쪽 단위로 따로 점수를 매김
   if(!a)return[];if(a.code)return a.code.doc?[]:T.filter(x=>x.u.x===1&&[...x.u.H,x.u.h[x.u.h.length-1]].some(h=>h[0]===a.code.sec||h[0].startsWith(a.code.sec+'.'))).map(x=>({u:x.u,L:[]}));
   const esr=w=>new RegExp(w.replace(/\s/g,'').replace(/[.*+?^${}()|[\]\\]/g,'\\$&').toLowerCase(),'g');
   const has=(l,r)=>{r.lastIndex=0;return r.test(l)},hs=a.hit.filter(h=>!(h==='이음'&&a.hit.some(x=>/.이음/.test(x))));
-  const t=[...hs.map(n=>({r:CRX[n],k:KIND.has(n)?.2:1})),...a.words.map(w=>({r:CRX['='+w]||esr(w),k:1.1}))].map(o=>({...o,df:CO.idx.filter(x=>has(x.L.join('\n'),o.r)||has(x.h,o.r)).length}));
+  const t=[...hs.map(n=>({r:n==='중요도'&&/내진\s*(특|[IⅠⅡ1-3]+)?\s*등급/.test(q)?/내진(특|[ⅰⅱi]+)?등급/g:CRX[n],k:KIND.has(n)?.2:1})),...a.words.map(w=>({r:CRX['='+w]||esr(w),k:1.1}))].map(o=>({...o,df:CO.idx.filter(x=>has(x.L.join('\n'),o.r)||has(x.h,o.r)).length}));
   const tk=q.replace(/[?？!.,]/g,'').toLowerCase().split(/\s+/).map(w=>w.replace(JOSA,'')).filter(w=>w.length>1);
   const S=t.filter(o=>o.k>.5),ph=q.replace(/\s/g,'').toLowerCase();if(!S.length)return[];
   t.forEach(o=>o.w=o.k*Math.log(1+CO.idx.length/(o.df+.5)));const tot=S.reduce((s,o)=>s+o.w,0);
@@ -284,7 +286,7 @@ const src=v=>(v[0][0]==='w'?'data:image/webp;base64,':'data:image/png;base64,')+
 function fill(e){const v=IMG[e.dataset.d][e.dataset.i];if(!v)return;e.src=src(v);e.width=v[1];e.height=v[2];e.style.height='auto'}
 const chunk=(d,i)=>{const c=DM[d].c;let k=0;while(k+1<c.length&&c[k+1]<=i)k++;return c[k]};
 window.KIMG=(d,s,a)=>{const m=IMG[d]=IMG[d]||[];a.forEach((v,i)=>m[s+i]=v);document.querySelectorAll(`img[data-d="${d}"]:not([src])`).forEach(fill);const w=WAIT[d+s];w&&w.ok()};
-function need(d,i){const s=chunk(d,+i),k=d+s;if(WAIT[k])return WAIT[k].p;const w=WAIT[k]={};w.p=new Promise(r=>w.ok=r);const e=document.createElement('script');e.src=`data/${d}-${s}.js?v=6ca57b80d3`;e.onerror=()=>{delete WAIT[k];w.ok();toast('수식 그림을 불러오지 못했습니다')};document.head.append(e);return w.p}
+function need(d,i){const s=chunk(d,+i),k=d+s;if(WAIT[k])return WAIT[k].p;const w=WAIT[k]={};w.p=new Promise(r=>w.ok=r);const e=document.createElement('script');e.src=`data/${d}-${s}.js?v=063d8904a9`;e.onerror=()=>{delete WAIT[k];w.ok();toast('수식 그림을 불러오지 못했습니다')};document.head.append(e);return w.p}
 const IO=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){IO.unobserve(e.target);need(e.target.dataset.d,e.target.dataset.i)}}),{rootMargin:'700px'});
 function paint(root,a){
   root.querySelectorAll('img[data-d]').forEach(e=>{(IMG[e.dataset.d]||[])[e.dataset.i]?fill(e):IO.observe(e)});
@@ -320,17 +322,26 @@ addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;s
 $('#toc').onclick=e=>{const a=e.target.closest('a');if(!a)return;e.preventDefault();$('#'+a.dataset.h).scrollIntoView()};
 function home(){out.innerHTML=''}
 let lim=0;
+const SP=[['판정표','유효지반가속도와 지반종류별 내진설계범주 판정표'],['예외·저감·할증','예외, 저감, 할증 규정 체크리스트'],['계산 근거','지진구역, 지반증폭계수, 구역별 SDS와 SD1'],['지진구역·위험지도','지진구역도와 2400년 재현주기 국가지진위험지도']];
+const seisAt=q=>{const t=q.replace(/\s/g,'').toLowerCase();
+  if(/^k[dc]s?\d/.test(t)||/설하중|풍하중|적설|풍속|풍동/.test(t)||!/내진(특|[1-3ⅰⅱi]+)?등급|내진(설계)?범주|내진중요도|(지진|내진).*중요도|중요도계수|지반(의)?(분류|종류|등급|증폭)|증폭계수|유효지반가속도|지진구역|지진위험지도|위험도계수|(^|[^a-z])sd[s1](?!\d)|설계스펙트럼가속도|평균전단파속도|(^|[^a-z])s[1-6]지반/.test(t))return -1;
+  return /예외|저감|할증|완화|부지응답|전단파/.test(t)?1:/증폭|(^|[^a-z])sd[s1]|스펙트럼가속도/.test(t)?2:/지진구역|위험지도|유효지반가속도|위험도계수/.test(t)?3:0};
+const seisSrc=i=>`data/seis/${i}.webp?v=063d8904a9`;
+const seisIn=i=>`<div class="stab" role="group" aria-label="내진 판정 요약 쪽 선택">${SP.map((p,k)=>`<button type="button" data-seis="${k}" aria-pressed="${k===i}">${p[0]}</button>`).join('')}</div><a href="${seisSrc(i)}" target="_blank" rel="noopener" title="새 창에서 크게 보기"><img src="${seisSrc(i)}" width="1920" height="1080" alt="${SP[i][1]}"></a>`;
+const seisCard=i=>`<h2>지반 및 내진등급 분석 결과</h2><section class="seis" aria-label="지반 및 내진등급 분석 결과">${seisIn(i)}</section>`;
+document.addEventListener('click',e=>{const t=e.target.closest('[data-seis]');if(!t)return;const b=t.closest('.seis'),k=+t.dataset.seis;b.innerHTML=seisIn(k);b.querySelector(`[data-seis="${k}"]`).focus({preventScroll:true})});
 function run(q,more){q=q.trim();$('#q').value=q;const flt=Object.values(F).some(s=>s.size);if(!q&&!flt)return home();
-  let r;let kc=[],kcT=0;if(q){r=search(q,pass);const c2=searchC(q,pass);kc=c2.res;kcT=c2.top||0;if(kc.length&&r.a&&r.a.code)r.miss=[]}else r={a:null,res:U.filter(u=>pass(u)&&(/^(4|부록)/.test(u.s)||/^(41|C)/.test(u.d))).map(u=>({u,role:'match'})),miss:[]};
+  let r;let kc=[],kcT=0;if(q){r=search(q.replace(/내진\s*(특|[IⅠⅡ1-3]+)?\s*등급/g,'내진등급'),pass);const c2=searchC(q,pass);kc=c2.res;kcT=c2.top||0;if(kc.length&&r.a&&r.a.code)r.miss=[]}else r={a:null,res:U.filter(u=>pass(u)&&(/^(4|부록)/.test(u.s)||/^(41|C)/.test(u.d))).map(u=>({u,role:'match'})),miss:[]};
   const co=coFind(q,r.a),coN=F.src.size===1&&F.src.has('사내기준')||F.doc.size===1&&F.doc.has('STD4')?(more?co.length:12):3;
   const oC=!!F.src.size&&!F.src.has('KDS')||!!F.doc.size&&[...F.doc].every(d=>d==='STD4'||d[0]==='C'),kN=more==='kcs'||more&&oC?kc.length:oC?30:5;
   const res=r.res.filter(x=>pass(x.u)),tags=r.a?[...r.a.hit.filter(h=>!KIND.has(h)),...r.a.words]:[];
   const pins=res.filter(x=>x.role!=='match').length;lim=more?lim+30:pins+(r.a&&!r.a.code?(pins?8:12):30);const cut=res.slice(0,lim);
   const kF=kc.length&&(/간격재|고임재|스페이서|다짐|진동|슬럼프|타설|양생|거푸집|동바리|검사|시험|가공|운반|레미콘|레디믹스트|조임|시공|배합|탈형|해체|도장|도막|이어치기|콜드|공시체|제작|예열/.test(q)||!pins&&kcT>(res[0]?res[0].s:0)*1.05||/^\s*kcs/i.test(q)),KH=()=>kc.length?`<h2>표준시방서 KCS</h2>`+kc.slice(0,kN).map(x=>card(x,r.a)).join('')+(kN<kc.length?`<button class="reset" data-do="kcmore" type="button">KCS 더 보기 (${kc.length-kN}개 남음)</button>`:''):'';
+  const sx=q&&(!F.src.size||F.src.has('KDS'))&&(!F.doc.size||F.doc.has('411700')||F.doc.has('171000'))?seisAt(q):-1;
   const G=[['core','핵심 조항'],['also','함께 볼 조항'],['match',pins?'그 밖의 KDS 조항':q?'설계기준 KDS':'검색결과']];
   out.innerHTML=`<div class="sum"><b>${q?[res.length?'KDS '+res.length+'개':'',kc.length?'KCS '+kc.length+'개':'',co.length?'사내기준 '+co.length+'쪽':''].filter(Boolean).join(', ')||'0개 조항':res.length?res.length.toLocaleString()+'개 조항':co.length+'쪽'}</b>${tags.length?'<span>이렇게 이해했습니다</span>'+tags.map(t=>`<span class="tag">${esc(t)}</span>`).join(''):''}</div>`+
   (r.miss.length?`<div class="miss"><b>${esc(r.miss[0][0])}</b>은 등록되지 않은 기준입니다.</div>`:'')+
-  (res.length||co.length||kc.length?(kF?KH():'')+G.map(([k,t])=>{const L=cut.filter(x=>x.role===k);return (L.length?`<h2>${t}</h2>`+L.map(x=>card(x,r.a)).join(''):'')+(k==='match'&&!kF?KH():'')+(k===(pins?'core':'match')&&co.length?`<h2>사내기준</h2>`+co.slice(0,coN).map((x,i)=>coCard(x,!i&&!!q)).join('')+(co.length>coN?`<button class="reset" data-do="comore" type="button">사내기준 더 보기 (${co.length-coN}쪽 남음)</button>`:''):'')}).join(''):r.miss.length?'':`<p>등록된 기준에서 해당 조항을 찾지 못했습니다. ${flt?'왼쪽 검색범위를 해제하거나 ':''}다른 용어로 검색해 보세요.</p>`)+(cut.length<res.length?`<button class="reset" id="mo" type="button">결과 더 보기 (${res.length-cut.length}개 남음)</button>`:'');
+  (sx<0?'':seisCard(sx))+(res.length||co.length||kc.length?(kF?KH():'')+G.map(([k,t])=>{const L=cut.filter(x=>x.role===k);return (L.length?`<h2>${t}</h2>`+L.map(x=>card(x,r.a)).join(''):'')+(k==='match'&&!kF?KH():'')+(k===(pins?'core':'match')&&co.length?`<h2>사내기준</h2>`+co.slice(0,coN).map((x,i)=>coCard(x,!i&&!!q)).join('')+(co.length>coN?`<button class="reset" data-do="comore" type="button">사내기준 더 보기 (${co.length-coN}쪽 남음)</button>`:''):'')}).join(''):r.miss.length?'':`<p>등록된 기준에서 해당 조항을 찾지 못했습니다. ${flt?'왼쪽 검색범위를 해제하거나 ':''}다른 용어로 검색해 보세요.</p>`)+(cut.length<res.length?`<button class="reset" id="mo" type="button">결과 더 보기 (${res.length-cut.length}개 남음)</button>`:'');
   paint(out,r.a);coPaint();clip()}
 function go(q){const h='#q='+encodeURIComponent(q);if(location.hash===h)run(q);else location.hash=h}
 const fromHash=()=>{let h=location.hash;try{h=decodeURIComponent(h)}catch(e){}const m=h.match(/^#d=(C?\d{6}|STD4)?(?:\/(.*))?$/);if(m)return view(m[1]||'',m[2]);
@@ -355,6 +366,6 @@ side();fromHash();
 
 if(!location.hash)$('#q').value=typed;
 KDS_READY=1;
-if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1')){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage({v:'6ca57b80d3'})).catch(()=>{})}
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='127.0.0.1')){navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(r=>r.active.postMessage({v:'063d8904a9'})).catch(()=>{})}
 }
 </script></body></html>
